@@ -1,39 +1,51 @@
-# BitLocker Control – Unified CLI/TUI + GUI (Windows 10 / 11)
+# BitLocker Control – Unified CLI (Windows 10 / 11)
 
-This repository provides **explicit, reversible control** over **BitLocker / Device Encryption**.
-It is designed for **VM-safe testing**, **migration scenarios**, and **physical PCs**.
+This project provides **explicit, reversible and automation-friendly control** over **BitLocker / Device Encryption**.
+
+It is intentionally **CLI-only by design**.
+
+## Why CLI-only
+
+A GUI implemented in PowerShell does **not** provide real isolation, lifecycle control or reliability when executed via:
+
+```powershell
+irm <url> | iex
+```
+
+A CLI/TUI approach is:
+- More reliable
+- Easier to audit
+- Safer for automation
+- VM and migration friendly
+- Aligned with professional PowerShell best practices
+
+---
 
 ## Features
 
-- Unified CLI/TUI script with interactive menu
-- Compatible with `irm <url> | iex`
-- GUI WinForms version
+- Unified CLI/TUI with interactive menu
+- Fully compatible with `irm <url> | iex`
+- Automation mode via `-Mode`
 - Automatic system drive detection
 - Automatic Recovery Key export on enable
 - File-based logging
 - Safe test mode (Enable -> Disable)
+- Explicit confirmations (can be bypassed with `-Force`)
 
 ---
 
-## Files
+## File
 
-- `bitlocker-control.ps1` – CLI/TUI + automation
-- `bitlocker-control-gui.ps1` – GUI (WinForms)
+- `bitlocker-control.ps1` – CLI/TUI script
 
 ---
 
 ## Run without downloading (recommended)
 
-### CLI / TUI
+Open **PowerShell as Administrator** and run:
 
 ```powershell
 irm https://raw.githubusercontent.com/fernandoalbino/bitlocker-control/main/bitlocker-control.ps1 | iex
-```
-
-### GUI
-
-```powershell
-irm https://raw.githubusercontent.com/fernandoalbino/bitlocker-control/main/bitlocker-control-gui.ps1 | iex
 ```
 
 ---
@@ -44,11 +56,13 @@ irm https://raw.githubusercontent.com/fernandoalbino/bitlocker-control/main/bitl
 .\bitlocker-control.ps1
 ```
 
-Automation:
+### Automation mode
 
 ```powershell
+.\bitlocker-control.ps1 -Mode status
 .\bitlocker-control.ps1 -Mode enable
 .\bitlocker-control.ps1 -Mode disable -Force
+.\bitlocker-control.ps1 -Mode test
 ```
 
 ---
@@ -67,7 +81,29 @@ Store this key securely.
 
 ## Safe VM testing
 
-Use **Test mode** or run Enable -> Disable **without reboot** to avoid lockout.
+For VM or lab environments:
+
+- Use **Test mode**
+- Do **not reboot** between enable and disable
+
+This avoids any lockout scenarios.
+
+---
+
+## Logs
+
+Each run creates a log file:
+
+```
+C:\ProgramData\BitLocker-Control\logs\
+```
+
+---
+
+## Disclaimer
+
+This software is provided **as is**, without warranty of any kind.
+Use at your own risk.
 
 ---
 
