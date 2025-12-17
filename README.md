@@ -27,13 +27,13 @@ It is designed for **VM-safe testing**, **migration scenarios**, and **physical 
 ### CLI / TUI
 
 ```powershell
-irm https://raw.githubusercontent.com/fernandoalbino/disable-bitlocker-windows11/main/bitlocker-control.ps1 | iex
+irm https://raw.githubusercontent.com/fernandoalbino/bitlocker-control/main/bitlocker-control.ps1 | iex
 ```
 
 ### GUI
 
 ```powershell
-irm https://raw.githubusercontent.com/fernandoalbino/disable-bitlocker-windows11/main/bitlocker-control-gui.ps1 | iex
+irm https://raw.githubusercontent.com/fernandoalbino/bitlocker-control/main/bitlocker-control-gui.ps1 | iex
 ```
 
 ---
